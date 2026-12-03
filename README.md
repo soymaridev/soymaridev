@@ -1,54 +1,86 @@
 <picture>
-  <source media="(max-width: 600px)" srcset="./assets/portada-mobile.svg" />
-  <img src="./assets/portada.svg" width="1280" alt="¡Hola! Soy Maridev. Diseñadora UX/UI y desarrolladora frontend. Diseño experiencias digitales centradas en las personas y las convierto en realidad con código." />
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/v2/hero-static-mobile.svg" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/v2/hero-static.svg" />
+  <source media="(max-width: 600px)" srcset="./assets/v2/hero-mobile.svg" />
+  <img src="./assets/v2/hero.svg" width="1200" alt="Hola, soy Maria Angelica. Yo diseño interfaces intuitivas. Soy diseñadora UX/UI y visual, con conocimientos de desarrollo frontend. Combino funcionalidad, sensibilidad visual y atención al detalle en cada proyecto." />
 </picture>
 
-<p>
-  <a href="https://github.com/soymaridev?tab=repositories"><img src="./assets/proyectos.svg" width="220" height="48" alt="Ver mis proyectos" /></a>
+<p align="center">
+  <a href="#proyectos-destacados"><img src="./assets/v2/button-projects.svg" width="240" height="56" alt="Ver proyectos destacados" /></a>
+  <a href="mailto:mangelicahdiaz@gmail.com"><img src="./assets/v2/button-contact.svg" width="250" height="56" alt="Hablemos de tu proyecto por correo" /></a>
 </p>
 
-## Mi toolkit
+<p align="center">
+  <a href="https://www.linkedin.com/in/soymaridev/">LinkedIn</a> &nbsp; · &nbsp;
+  <a href="mailto:mangelicahdiaz@gmail.com">Correo</a> &nbsp; · &nbsp;
+  <a href="#actividad-en-github">Actividad en GitHub</a>
+</p>
 
-Diseño de interfaces, prototipado y desarrollo frontend.
+## Habilidades y herramientas
+
+**Diseño UX/UI y visual** · Sistemas de diseño · Wireframes · Prototipado interactivo · Identidad visual
 
 <picture>
-  <source media="(max-width: 600px)" srcset="./assets/toolkit-mobile.svg" />
-  <img src="./assets/toolkit.svg" width="800" alt="Mis áreas y lenguajes: UX/UI, prototipado, JavaScript y TypeScript." />
+  <source media="(max-width: 600px)" srcset="./assets/v2/skills-mobile.svg" />
+  <img src="./assets/v2/skills.svg" width="1200" alt="Diseño: Figma, Photoshop, Illustrator, After Effects y Canva. Frontend: React, Next.js, TypeScript, Tailwind CSS, JavaScript, Three.js y GitHub." />
 </picture>
 
 ## Mi enfoque
 
-**Diseño UX/UI**  
-Pensar en las personas detrás de cada pantalla. Dar forma a interfaces claras, útiles y fáciles de recorrer.
-
-**Frontend**  
-Llevar el diseño al navegador, cuidando la jerarquía visual, el comportamiento y los detalles de interacción.
-
-**Del diseño al código**  
-Conectar lo visual con lo funcional para que una idea se convierta en una experiencia que se pueda usar.
+<picture>
+  <source media="(max-width: 600px)" srcset="./assets/v2/focus-mobile.svg" />
+  <img src="./assets/v2/focus.svg" width="1200" alt="Diseño UX/UI: entender a las personas, ordenar la información y crear interfaces claras. Frontend: llevar el prototipo al navegador, adaptar las interfaces y cuidar las interacciones. Visión de producto: conectar diseño y función, pensar en el recorrido completo y refinar los detalles." />
+</picture>
 
 ## Proyectos destacados
 
-### [Airpods](https://github.com/soymaridev/Airpods)
+Interfaces que puedes explorar, usar y ver por dentro.
 
-TypeScript · [Explorar sitio](https://airpods-gules.vercel.app) · [Ver código](https://github.com/soymaridev/Airpods)
+<a href="https://grand-stride.vercel.app">
+  <picture>
+    <source media="(max-width: 600px)" srcset="./assets/v2/project-grand-stride-mobile.png" />
+    <img src="./assets/v2/project-grand-stride.png" width="1200" alt="Grand Stride. Dashboard de comercio con ventas, clientes y operaciones. Captura real del panel. React, Next.js y TypeScript." />
+  </picture>
+</a>
 
-### [Grand Stride](https://github.com/soymaridev/grand_stride)
+[Explorar Grand Stride](https://grand-stride.vercel.app) &nbsp; · &nbsp; [Ver código](https://github.com/soymaridev/grand_stride)
 
-TypeScript · [Explorar sitio](https://grand-stride.vercel.app) · [Ver código](https://github.com/soymaridev/grand_stride)
+<a href="https://airpods-gules.vercel.app">
+  <picture>
+    <source media="(max-width: 600px)" srcset="./assets/v2/project-airpods-mobile.png" />
+    <img src="./assets/v2/project-airpods.png" width="1200" alt="Airpods. Web de producto con una secuencia visual que acompaña el scroll. Imagen del propio proyecto. Next.js, TypeScript y Tailwind CSS." />
+  </picture>
+</a>
 
-### [3D Chess](https://github.com/soymaridev/3D_Chess)
+[Explorar Airpods](https://airpods-gules.vercel.app) &nbsp; · &nbsp; [Ver código](https://github.com/soymaridev/Airpods)
 
-JavaScript · [Explorar sitio](https://3dchess-liart.vercel.app) · [Ver código](https://github.com/soymaridev/3D_Chess)
+<a href="https://3dchess-liart.vercel.app">
+  <picture>
+    <source media="(max-width: 600px)" srcset="./assets/v2/project-chess-mobile.png" />
+    <img src="./assets/v2/project-chess.png" width="1200" alt="3D Chess. Interfaz de entrada a una experiencia de ajedrez. Captura real del sitio. JavaScript." />
+  </picture>
+</a>
+
+[Explorar 3D Chess](https://3dchess-liart.vercel.app) &nbsp; · &nbsp; [Ver código](https://github.com/soymaridev/3D_Chess)
 
 <details>
-  <summary>Más proyectos</summary>
+  <summary>Más exploraciones</summary>
 
-- [Videojuego de carreras](https://github.com/soymaridev/Videojuego_Carreras) · [Explorar sitio](https://videojuego-carreras.vercel.app)
-- [World Dashboard](https://github.com/soymaridev/world_dashboard)
+- **[World Dashboard](https://github.com/soymaridev/world_dashboard)** · Next.js, Three.js y GSAP.
+- **[Videojuego de carreras](https://github.com/soymaridev/Videojuego_Carreras)** · [Abrir sitio](https://videojuego-carreras.vercel.app).
 
 </details>
 
----
+## Actividad en GitHub
 
-Hecho con intención, entre diseño y código. **@soymaridev**
+<picture>
+  <source media="(max-width: 600px)" srcset="./assets/v2/activity-mobile.svg" />
+  <img src="./assets/v2/activity.svg" width="1200" alt="Actividad pública de soymaridev: calendario real de contribuciones, repositorios públicos y seguidores. Datos actualizados cada día desde GitHub." />
+</picture>
+
+[Ver contribuciones en mi perfil](https://github.com/soymaridev?tab=overview) &nbsp; · &nbsp; [Explorar repositorios](https://github.com/soymaridev?tab=repositories)
+
+<picture>
+  <source media="(max-width: 600px)" srcset="./assets/v2/footer-mobile.svg" />
+  <img src="./assets/v2/footer.svg" width="1200" alt="Maria Angelica. Diseño que se entiende y se siente. UX/UI, diseño visual y frontend." />
+</picture>
