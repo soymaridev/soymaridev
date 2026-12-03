@@ -4,7 +4,7 @@ from html import escape
 import xml.etree.ElementTree as ET
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'assets'/'v4'
+OUT=ROOT/'assets'/'v5'
 OUT.mkdir(parents=True,exist_ok=True)
 BG='#141416'; WHITE='#F1EFF6'; MUTED='#B2AFBC'; PURPLE='#C1ADDC'
 
@@ -56,26 +56,26 @@ for value,seconds in states:
     elapsed+=seconds
 
 for mobile in [False,True]:
-    w,h=(720,490) if mobile else (1200,340)
+    w,h=(720,420) if mobile else (1200,300)
     base='''<defs><pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#797180" stroke-width=".8" opacity=".16" stroke-dasharray="3 7"/></pattern><radialGradient id="fade"><stop stop-color="white" stop-opacity=".9"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient><mask id="grid-mask"><rect width="100%" height="100%" fill="url(#fade)"/></mask></defs>'''
     base+=f'<rect width="{w}" height="{h}" fill="url(#grid)" mask="url(#grid-mask)"/>'
-    base+=text(w/2,66,'HOLA, SOY MARIA ANGELICA',22 if mobile else 19,'#C3B0D9',500,extra='text-anchor="middle" letter-spacing="3"')
+    base+=text(w/2,58,'HOLA, SOY MARIA ANGELICA',20 if mobile else 18,'#C3B0D9',500,extra='text-anchor="middle" letter-spacing="3"')
     if mobile:
-        y=222;size=47
-        base+=text(w/2,153,'Yo diseño',57,WHITE,600,extra='text-anchor="middle" letter-spacing="-2"')
+        y=188;size=40
+        base+=text(w/2,130,'Yo diseño',46,WHITE,600,extra='text-anchor="middle" letter-spacing="-1"')
         lines=['Soy diseñadora UX/UI y visual,','con conocimientos de desarrollo frontend.','Combino funcionalidad, sensibilidad visual','y atención al detalle en cada proyecto.']
-        for i,line in enumerate(lines):base+=text(w/2,300+i*39,line,27,MUTED,extra='text-anchor="middle"')
+        for i,line in enumerate(lines):base+=text(w/2,254+i*36,line,25,MUTED,extra='text-anchor="middle"')
         def headline(value,cursor=True):
             caret='<tspan class="cursor" dx="3" fill="#D8D2E4" font-weight="300">|</tspan>' if cursor else ''
             # Center each complete prefix with its cursor, as in the portfolio.
             return f'<text x="{w/2}" y="{y}" font-size="{size}" fill="{WHITE}" text-anchor="middle">{escape(value)}{caret}</text>'
     else:
-        y=153;size=56
-        for i,line in enumerate(['Soy diseñadora UX/UI y visual, con conocimientos de desarrollo frontend.','Combino funcionalidad, sensibilidad visual y atención al detalle en cada proyecto.']):base+=text(w/2,229+i*39,line,25,MUTED,extra='text-anchor="middle"')
+        y=133;size=44
+        for i,line in enumerate(['Soy diseñadora UX/UI y visual, con conocimientos de desarrollo frontend.','Combino funcionalidad, sensibilidad visual y atención al detalle en cada proyecto.']):base+=text(w/2,197+i*34,line,23,MUTED,extra='text-anchor="middle"')
         def headline(value,cursor=True):
             caret='<tspan class="cursor" dx="3" fill="#D8D2E4" font-weight="300">|</tspan>' if cursor else ''
             # One text run owns prefix, changing phrase and caret; no position drift.
-            return f'<text x="150" y="{y}" font-size="{size}" fill="{WHITE}"><tspan font-weight="600">Yo diseño </tspan><tspan>{escape(value)}</tspan>{caret}</text>'
+            return f'<text x="270" y="{y}" font-size="{size}" fill="{WHITE}"><tspan font-weight="600">Yo diseño </tspan><tspan>{escape(value)}</tspan>{caret}</text>'
     rules=[];animated=base
     for index,(value,windows) in enumerate(intervals.items()):
         points={0:0,100:0}
