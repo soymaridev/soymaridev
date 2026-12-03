@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="430" viewBox="0 0 1280 430" role="img" aria-labelledby="title desc">
+<title id="title">¡Hola! Soy Maridev. Diseñadora UX/UI y desarrolladora frontend.</title>
+<desc id="desc">Presentación tipográfica oscura con acentos violeta, sin ilustraciones.</desc>
+<rect width="1280" height="430" rx="20" fill="#11111F"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="56" y="55" fill="#C3BDDC" font-size="20"><tspan fill="#B780F6">›</tspan><tspan dx="15">README.md</tspan></text>
+<text x="54" y="150" fill="#F3EEFF" font-size="64" font-weight="700" letter-spacing="-2">¡Hola! Soy <tspan fill="#B780F6">Maridev</tspan></text>
+<text x="58" y="202" fill="#D1C5EB" font-size="32">UX/UI Designer &amp; Frontend Developer</text>
+<rect x="58" y="248" width="4" height="106" rx="2" fill="#B780F6"/>
+<g fill="#F3EEFF" font-size="25">
+<text x="82" y="270">Diseño experiencias digitales centradas en las personas</text>
+<text x="82" y="307">y las convierto en realidad con código.</text>
+<text x="82" y="344">Claridad, intención y atención al detalle.</text>
+</g><path d="M58 391H1222" stroke="#3B3353"/></g></svg>
