@@ -26,15 +26,9 @@ En los productos digitales cuido el orden del contenido, la claridad de la naveg
 - **🔎 Me interesa:** conectar la claridad y la función con la sensibilidad visual.
 - **📫 Hablemos:** [mangelicahdiaz@gmail.com](mailto:mangelicahdiaz@gmail.com) · [LinkedIn](https://www.linkedin.com/in/soymaridev/).
 
-## Herramientas
+## Herramientas y tecnologías
 
 <picture>
-  <source media="(max-width: 600px)" srcset="./assets/v3/skills-mobile.svg" />
-  <img src="./assets/v3/skills.svg" width="1200" alt="Diseño: Figma, Photoshop, Illustrator, After Effects y Canva. Frontend: React, Next.js, TypeScript, Tailwind CSS, JavaScript, Three.js y GitHub." />
+  <source media="(max-width: 600px)" srcset="./assets/v6/skills-mobile.svg" />
+  <img src="./assets/v6/skills.svg" width="1200" alt="Diseño: Figma, Photoshop, Illustrator, After Effects y Canva. Frontend: React, Next.js, TypeScript, Tailwind CSS, JavaScript, Three.js y GitHub." />
 </picture>
-
-## Habilidades
-
-**Diseño UI/UX:** Sistemas de diseño · Diseño responsive · Wireframing · Prototipado interactivo · Diseño de interfaces · Diseño de componentes
-
-**Diseño gráfico:** Identidad visual · Diseño de logotipos · Diseño de iconografía · Diseño de piezas digitales · Diseño para redes sociales · Diseño editorial · Composición visual · Tipografía · Diseño de presentaciones

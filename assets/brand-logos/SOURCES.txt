@@ -1,0 +1,6 @@
+Adobe product logos: https://www.adobe.com/cc-shared/assets/img/product-icons/svg/photoshop.svg
+https://www.adobe.com/cc-shared/assets/img/product-icons/svg/illustrator.svg
+https://www.adobe.com/cc-shared/assets/img/product-icons/svg/after-effects.svg
+Figma: https://github.com/devicons/devicon/blob/master/icons/figma/figma-original.svg
+Canva: https://github.com/devicons/devicon/blob/master/icons/canva/canva-original.svg
+Frontend marks: https://github.com/simple-icons/simple-icons

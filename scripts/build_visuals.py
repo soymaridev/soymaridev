@@ -4,7 +4,7 @@ from html import escape
 import xml.etree.ElementTree as ET
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'assets'/'v5'
+OUT=ROOT/'assets'/'v6'
 OUT.mkdir(parents=True,exist_ok=True)
 BG='#141416'; WHITE='#F1EFF6'; MUTED='#B2AFBC'; PURPLE='#C1ADDC'
 
@@ -115,8 +115,27 @@ for mobile in [False,True]:
             x=offset+(i%cols)*cell+cell/2
             y=base+(i//cols)*136
             a+=rect(x-32,y,64,64,'none',15)
-            if slug in ['ps','ai','ae','canva']:
-                a+=text(x,y+43,{'ps':'Ps','ai':'Ai','ae':'Ae','canva':'C'}[slug],31,color,600,extra='text-anchor="middle"')
+            if slug in ['figma','ps','ai','ae','canva','react','nextdotjs','typescript','tailwindcss','javascript','threedotjs','github']:
+                brand=ET.parse(ROOT/'assets'/'brand-logos'/(slug+'.svg')).getroot()
+                if slug in ['threedotjs','github']:
+                    # White monochrome marks stay legible on the dark GitHub canvas.
+                    for node in brand.iter():
+                        if node.tag.rsplit('}',1)[-1] in ['svg','g','path']:
+                            node.set('fill',WHITE)
+                # Preserve original fills and gradients; isolate IDs between logos.
+                ids={node.attrib['id']:slug+'-'+node.attrib['id'] for node in brand.iter() if 'id' in node.attrib}
+                for node in brand.iter():
+                    for attr,value in list(node.attrib.items()):
+                        if attr=='id':node.set(attr,ids[value]);continue
+                        for old,new in ids.items():
+                            value=value.replace('url(#'+old+')','url(#'+new+')')
+                            if value=='#'+old:value='#'+new
+                        node.set(attr,value)
+                icon_size=52 if group_index==0 else 44
+                brand.set('x',str(x-icon_size/2));brand.set('y',str(y+(64-icon_size)/2))
+                brand.set('width',str(icon_size));brand.set('height',str(icon_size))
+                ET.register_namespace('','http://www.w3.org/2000/svg')
+                a+=ET.tostring(brand,encoding='unicode')
             else:
                 source=ET.parse(ROOT/'assets'/'icons'/(slug+'.svg'))
                 paths=''.join(f'<path d="{e.attrib["d"]}" fill="{color}"/>' for e in source.iter() if 'd' in e.attrib)
