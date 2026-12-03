@@ -59,7 +59,7 @@ for mobile in [False,True]:
     w,h=(720,420) if mobile else (1200,300)
     base='''<defs><pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#797180" stroke-width=".8" opacity=".16" stroke-dasharray="3 7"/></pattern><radialGradient id="fade"><stop stop-color="white" stop-opacity=".9"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient><mask id="grid-mask"><rect width="100%" height="100%" fill="url(#fade)"/></mask></defs>'''
     base+=f'<rect width="{w}" height="{h}" fill="url(#grid)" mask="url(#grid-mask)"/>'
-    base+=text(w/2,58,'HOLA, SOY MARIA ANGELICA',20 if mobile else 18,'#C3B0D9',500,extra='text-anchor="middle" letter-spacing="3"')
+    base+=text(w/2,58,'HOLA, SOY MARIA ANGELICA',20 if mobile else 18,'#C4A0FF',500,extra='text-anchor="middle" letter-spacing="3"')
     if mobile:
         y=188;size=40
         base+=text(w/2,130,'Yo diseño',46,WHITE,600,extra='text-anchor="middle" letter-spacing="-1"')

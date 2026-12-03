@@ -1,9 +1,9 @@
 <a href="./README-sin-animacion.md" title="Ver presentación sin animación">
 <picture>
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/v5/hero-static-mobile.svg" />
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/v5/hero-static.svg" />
-  <source media="(max-width: 600px)" srcset="./assets/v5/hero-mobile.svg" />
-  <img src="./assets/v5/hero.svg" width="1200" alt="Hola, soy Maria Angelica. Yo diseño interfaces intuitivas. Soy diseñadora UX/UI y visual, con conocimientos de desarrollo frontend. Combino funcionalidad, sensibilidad visual y atención al detalle en cada proyecto." />
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/v8/hero-static-mobile.svg" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/v8/hero-static.svg" />
+  <source media="(max-width: 600px)" srcset="./assets/v8/hero-mobile.svg" />
+  <img src="./assets/v8/hero.svg" width="1200" alt="Hola, soy Maria Angelica. Yo diseño interfaces intuitivas. Soy diseñadora UX/UI y visual, con conocimientos de desarrollo frontend. Combino funcionalidad, sensibilidad visual y atención al detalle en cada proyecto." />
 </picture>
 </a>
 
@@ -35,6 +35,7 @@ En los productos digitales cuido el orden del contenido, la claridad de la naveg
 
 ## Habilidades de diseño
 
-**Diseño UI/UX:** Sistemas de diseño | Diseño responsive | Wireframing | Prototipado interactivo | Diseño de interfaces | Diseño de componentes
-
-**Diseño gráfico:** Identidad visual | Diseño de logotipos | Diseño de iconografía | Diseño de piezas digitales | Diseño para redes sociales | Diseño editorial | Composición visual | Tipografía | Diseño de presentaciones
+<picture>
+  <source media="(max-width: 600px)" srcset="./assets/v8/skill-rows-mobile.svg" />
+  <img src="./assets/v8/skill-rows.svg" width="1200" alt="Diseño UX/UI: Sistemas de diseño | Diseño responsive | Wireframing | Prototipado interactivo | Diseño de interfaces | Diseño de componentes. Diseño gráfico: Identidad visual | Diseño de logotipos | Diseño de iconografía | Diseño de piezas digitales | Diseño para redes sociales | Diseño editorial | Composición visual | Tipografía | Diseño de presentaciones." />
+</picture>
