@@ -29,6 +29,6 @@ En los productos digitales cuido el orden del contenido, la claridad de la naveg
 ## Herramientas y tecnologías
 
 <picture>
-  <source media="(max-width: 600px)" srcset="./assets/v6/skills-mobile.svg" />
-  <img src="./assets/v6/skills.svg" width="1200" alt="Diseño: Figma, Photoshop, Illustrator, After Effects y Canva. Frontend: React, Next.js, TypeScript, Tailwind CSS, JavaScript, Three.js y GitHub." />
+  <source media="(max-width: 600px)" srcset="./assets/v7/skills-mobile.svg" />
+  <img src="./assets/v7/skills.svg" width="1200" alt="Diseño: Figma, Photoshop, Illustrator, After Effects y Canva. Frontend: React, Next.js, TypeScript, Tailwind CSS, JavaScript, Three.js y GitHub." />
 </picture>

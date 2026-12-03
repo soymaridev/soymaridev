@@ -4,7 +4,7 @@ from html import escape
 import xml.etree.ElementTree as ET
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'assets'/'v6'
+OUT=ROOT/'assets'/'v7'
 OUT.mkdir(parents=True,exist_ok=True)
 BG='#141416'; WHITE='#F1EFF6'; MUTED='#B2AFBC'; PURPLE='#C1ADDC'
 
@@ -131,7 +131,10 @@ for mobile in [False,True]:
                             value=value.replace('url(#'+old+')','url(#'+new+')')
                             if value=='#'+old:value='#'+new
                         node.set(attr,value)
-                icon_size=52 if group_index==0 else 44
+                # Balance solid tiles against lighter, open marks at a compact size.
+                icon_size={'figma':40,'ps':36,'ai':36,'ae':36,'canva':38,
+                           'react':40,'nextdotjs':36,'typescript':34,'tailwindcss':40,
+                           'javascript':34,'threedotjs':40,'github':36}[slug]
                 brand.set('x',str(x-icon_size/2));brand.set('y',str(y+(64-icon_size)/2))
                 brand.set('width',str(icon_size));brand.set('height',str(icon_size))
                 ET.register_namespace('','http://www.w3.org/2000/svg')
