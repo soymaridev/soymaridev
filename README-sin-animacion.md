@@ -35,7 +35,6 @@ En los productos digitales cuido el orden del contenido, la claridad de la naveg
 
 ## Habilidades de diseño
 
-<picture>
-  <source media="(max-width: 600px)" srcset="./assets/v7/design-skills-mobile.svg" />
-  <img src="./assets/v7/design-skills.svg" width="1200" alt="Diseño UI/UX: Sistemas de diseño, Diseño responsive, Wireframing, Prototipado interactivo, Diseño de interfaces y Diseño de componentes. Diseño gráfico: Identidad visual, Diseño de logotipos, Diseño de iconografía, Diseño de piezas digitales, Diseño para redes sociales, Diseño editorial, Composición visual, Tipografía y Diseño de presentaciones." />
-</picture>
+**Diseño UI/UX:** Sistemas de diseño | Diseño responsive | Wireframing | Prototipado interactivo | Diseño de interfaces | Diseño de componentes
+
+**Diseño gráfico:** Identidad visual | Diseño de logotipos | Diseño de iconografía | Diseño de piezas digitales | Diseño para redes sociales | Diseño editorial | Composición visual | Tipografía | Diseño de presentaciones
