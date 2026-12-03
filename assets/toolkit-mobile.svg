@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="250" viewBox="0 0 720 250" role="img" aria-label="UX/UI, prototipado, JavaScript y TypeScript">
+<rect width="720" height="250" rx="20" fill="#11111F"/>
+<g fill="#201C32" stroke="#48405E"><rect x="28" y="28" width="72" height="72" rx="12"/><rect x="372" y="28" width="72" height="72" rx="12"/><rect x="28" y="150" width="72" height="72" rx="12"/><rect x="372" y="150" width="72" height="72" rx="12"/></g>
+<g fill="none" stroke="#B780F6" stroke-width="3" stroke-linejoin="round"><rect x="45" y="46" width="38" height="36" rx="3"/><path d="M45 57h38M58 57v25"/><path d="m408 43 22 12-22 12-22-12zm-22 23 22 12 22-12m-44 12 22 12 22-12"/></g>
+<g font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="30"><text x="46" y="197" fill="#F0D978">JS</text><text x="389" y="197" fill="#8FBAFF">TS</text></g>
+<g font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#F3EEFF"><text x="120" y="74">UX/UI</text><text x="464" y="74">Prototipado</text><text x="120" y="196">JavaScript</text><text x="464" y="196">TypeScript</text></g>
+</svg>
