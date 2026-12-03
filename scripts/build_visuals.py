@@ -4,7 +4,7 @@ from html import escape
 import xml.etree.ElementTree as ET
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'assets'/'v2'
+OUT=ROOT/'assets'/'v3'
 OUT.mkdir(parents=True,exist_ok=True)
 BG='#141416'; WHITE='#F1EFF6'; MUTED='#B2AFBC'; PURPLE='#C1ADDC'
 
@@ -27,57 +27,72 @@ for mobile in [False,True]:
     a=''
     for i,(title,lines,icon) in enumerate(focus):
         x,y,cw,ch=(0,i*218,720,202) if mobile else (i*406,0,388,242)
-        a+=rect(x+1,y+1,cw-2,ch-2,'#1D1C21',20,'#37343E')
-        a+=rect(x+26,y+26,64,64,'#302C38',16)
+        # No panel behind this content: the GitHub background stays visible.
+        a+=rect(x+26,y+26,64,64,'none',16)
         a+=f'<g transform="translate({x+40} {y+38})" stroke="{PURPLE}" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">{icons[icon]}</g>'
         a+=text(x+(114 if mobile else 26),y+(65 if mobile else 134),title,32 if mobile else 28,WHITE,700)
         for j,line in enumerate(lines):a+=text(x+(114 if mobile else 26),y+(111 if mobile else 173)+j*(33 if mobile else 27),line,26 if mobile else 22,MUTED)
     save('focus-mobile.svg' if mobile else 'focus.svg',w,h,a,'Mi enfoque: diseño UX/UI centrado en las personas; desarrollo frontend del prototipo al navegador; visión de producto que conecta diseño y función.')
 
-# Hero adapted from the portfolio reference; that source folder stays read-only.
-# The short writing reveal plays once and settles; it never tracks the cursor.
+# A real write/hold/delete loop, with a static equivalent and reduced motion.
+from PIL import ImageFont
+phrases=['interfaces intuitivas.','experiencias digitales.','identidades visuales.','productos con sentido.']
+segments=[]
+elapsed=0
+for phrase in phrases:
+    writing=len(phrase)*.075
+    deleting=len(phrase)*.03
+    segment=(elapsed,elapsed+writing,elapsed+writing+2.4,elapsed+writing+2.4+deleting,elapsed+writing+2.4+deleting+.45)
+    segments.append(segment)
+    elapsed=segment[-1]
+duration=elapsed
 for mobile in [False,True]:
-    from PIL import ImageFont
     w,h=(720,490) if mobile else (1200,340)
-    a=rect(0,0,w,h,'#141416',20)
-    a+='''<defs><pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#797180" stroke-width=".8" opacity=".16" stroke-dasharray="3 7"/></pattern><radialGradient id="fade"><stop stop-color="white" stop-opacity=".9"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient><mask id="grid-mask"><rect width="100%" height="100%" fill="url(#fade)"/></mask></defs>'''
-    a+=f'<rect width="{w}" height="{h}" fill="url(#grid)" mask="url(#grid-mask)"/>'
-    a+=text(w/2,66,'HOLA, SOY MARIA ANGELICA',22 if mobile else 19,'#C3B0D9',500,extra='text-anchor="middle" letter-spacing="3"')
-    if mobile:
-        a+=text(w/2,153,'Yo diseño',57,WHITE,600,extra='text-anchor="middle" letter-spacing="-2"')
-        size=47; y=222; x=62
-        lines=['Soy diseñadora UX/UI y visual,','con conocimientos de desarrollo frontend.','Combino funcionalidad, sensibilidad visual','y atención al detalle en cada proyecto.']
-        for i,line in enumerate(lines):a+=text(w/2,300+i*39,line,27,MUTED,extra='text-anchor="middle"')
-    else:
-        size=56;y=153
-        bold=ImageFont.truetype('/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf',size)
-        regular=ImageFont.truetype('/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf',size)
-        prefix=bold.getlength('Yo diseño ')
-        width=regular.getlength('interfaces intuitivas.')
-        start=(w-prefix-width)/2
-        a+=text(start,y,'Yo diseño',size,WHITE,600,extra='letter-spacing="-1"')
-        x=start+prefix-4
-        for i,line in enumerate(['Soy diseñadora UX/UI y visual, con conocimientos de desarrollo frontend.','Combino funcionalidad, sensibilidad visual y atención al detalle en cada proyecto.']):
-            a+=text(w/2,229+i*39,line,25,MUTED,extra='text-anchor="middle"')
+    base=''
+    base+='''<defs><pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#797180" stroke-width=".8" opacity=".16" stroke-dasharray="3 7"/></pattern><radialGradient id="fade"><stop stop-color="white" stop-opacity=".9"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient><mask id="grid-mask"><rect width="100%" height="100%" fill="url(#fade)"/></mask></defs>'''
+    base+=f'<rect width="{w}" height="{h}" fill="url(#grid)" mask="url(#grid-mask)"/>'
+    base+=text(w/2,66,'HOLA, SOY MARIA ANGELICA',22 if mobile else 19,'#C3B0D9',500,extra='text-anchor="middle" letter-spacing="3"')
+    size=47 if mobile else 56
     font=ImageFont.truetype('/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf',size)
-    tw=round(font.getlength('interfaces intuitivas.'))
-    if mobile:x=(w-tw)/2
-    a+=f'<defs><clipPath id="typing-clip"><rect class="typing-mask" x="{x}" y="{y-size-4}" width="{tw+4}" height="{size+20}"/></clipPath></defs>'
-    a+=f'<g clip-path="url(#typing-clip)">{text(x,y,"interfaces intuitivas.",size,WHITE,400)}</g>'
-    a+=f'<rect class="typing-cursor" x="{x}" y="{y-size+6}" width="2" height="{size}" fill="#D8D2E4"/>'
-    static=a
-    style=f'''<style>.typing-mask{{clip-path:inset(0 100% 0 0);animation:write 1.5s steps(21,end) .3s both}}.typing-cursor{{animation:cursor-move 1.5s steps(21,end) .3s forwards,cursor-hide 4.2s step-end .3s forwards}}@keyframes write{{to{{clip-path:inset(0 0 0 0)}}}}@keyframes cursor-move{{to{{transform:translateX({tw}px)}}}}@keyframes cursor-hide{{0%,20%,40%,60%,80%{{opacity:1}}10%,30%,50%,70%,90%,100%{{opacity:0}}}}@media(prefers-reduced-motion:reduce){{.typing-mask{{animation:none;clip-path:none}}.typing-cursor{{animation:none;opacity:0}}}}</style>'''
+    widths=[font.getlength(p) for p in phrases]
+    if mobile:
+        base+=text(w/2,153,'Yo diseño',57,WHITE,600,extra='text-anchor="middle" letter-spacing="-2"')
+        y=222;x=(w-max(widths))/2
+        lines=['Soy diseñadora UX/UI y visual,','con conocimientos de desarrollo frontend.','Combino funcionalidad, sensibilidad visual','y atención al detalle en cada proyecto.']
+        for i,line in enumerate(lines):base+=text(w/2,300+i*39,line,27,MUTED,extra='text-anchor="middle"')
+    else:
+        y=153
+        bold=ImageFont.truetype('/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf',size)
+        prefix=bold.getlength('Yo diseño ')
+        start=(w-prefix-max(widths))/2
+        base+=text(start,y,'Yo diseño',size,WHITE,600,extra='letter-spacing="-1"')
+        x=start+prefix-4
+        for i,line in enumerate(['Soy diseñadora UX/UI y visual, con conocimientos de desarrollo frontend.','Combino funcionalidad, sensibilidad visual y atención al detalle en cada proyecto.']):base+=text(w/2,229+i*39,line,25,MUTED,extra='text-anchor="middle"')
+    animated=base
+    rules=[]
+    pct=lambda n:round(100*n/duration,5)
+    for i,(phrase,segment,width) in enumerate(zip(phrases,segments,widths)):
+        start,typed,held,deleted,end=map(pct,segment)
+        reveal=f'reveal-{i}'
+        animated+=f'<defs><clipPath id="{reveal}"><rect class="mask-{i}" x="{x}" y="{y-size-4}" width="{width+4}" height="{size+20}"/></clipPath></defs>'
+        animated+=f'<g class="phrase p{i}"><g clip-path="url(#{reveal})">{text(x,y,phrase,size,WHITE)}</g><g class="move-{i}"><rect class="cursor" x="{x}" y="{y-size+6}" width="2" height="{size}" fill="#D8D2E4"/></g></g>'
+        show=(f'0%,{end-.001}%{{opacity:1}}{end}%,100%{{opacity:0}}' if i==0 else f'0%,{start-.001}%{{opacity:0}}{start}%,{end-.001}%{{opacity:1}}{end}%,100%{{opacity:0}}')
+        clip=f'0%,{start}%{{clip-path:inset(0 100% 0 0);animation-timing-function:steps({len(phrase)},end)}}{typed}%,{held}%{{clip-path:inset(0 0 0 0);animation-timing-function:steps({len(phrase)},end)}}{deleted}%,100%{{clip-path:inset(0 100% 0 0)}}'
+        move=f'0%,{start}%{{transform:translateX(0);animation-timing-function:steps({len(phrase)},end)}}{typed}%,{held}%{{transform:translateX({width}px);animation-timing-function:steps({len(phrase)},end)}}{deleted}%,100%{{transform:translateX(0)}}'
+        rules.append(f'.p{i}{{animation:show-{i} {duration}s step-end infinite}}.mask-{i}{{animation:clip-{i} {duration}s linear infinite}}.move-{i}{{animation:move-{i} {duration}s linear infinite}}@keyframes show-{i}{{{show}}}@keyframes clip-{i}{{{clip}}}@keyframes move-{i}{{{move}}}')
+    style='<style>.phrase{opacity:0}.cursor{animation:blink 1.1s step-end infinite}@keyframes blink{50%{opacity:0}}'+''.join(rules)+'@media(prefers-reduced-motion:reduce){.phrase,.cursor,[class^="move-"],[class^="mask-"]{animation:none}.phrase{opacity:0}.p0{opacity:1}.cursor{opacity:0}[class^="mask-"]{clip-path:none}}</style>'
     suffix='-mobile' if mobile else ''
-    title='Hola, soy Maria Angelica. Yo diseño interfaces intuitivas. Soy diseñadora UX/UI y visual, con conocimientos de desarrollo frontend. Combino funcionalidad, sensibilidad visual y atención al detalle en cada proyecto.'
-    save('hero'+suffix+'.svg',w,h,style+a,title)
-    save('hero-static'+suffix+'.svg',w,h,static.replace('class="typing-cursor"','opacity="0"'),title)
+    title='Hola, soy Maria Angelica. Yo diseño interfaces intuitivas, experiencias digitales, identidades visuales y productos con sentido. Diseñadora UX/UI y visual, con conocimientos de desarrollo frontend.'
+    save('hero'+suffix+'.svg',w,h,style+animated,title)
+    static=base+text(x,y,phrases[0],size,WHITE)
+    save('hero-static'+suffix+'.svg',w,h,static,title)
 
 # Design tools are taken from the user's portfolio, rather than guessed.
 design_tools=[('figma','Figma','#F5A5FF'),('ps','Photoshop','#65B8FF'),('ai','Illustrator','#FFB36E'),('ae','After Effects','#C5A6FF'),('canva','Canva','#53D6D0')]
 dev_tools=[tools[i] for i in [0,1,2,3,4,5,7]]
 for mobile in [False,True]:
     w,h=(720,670) if mobile else (1200,350)
-    a=rect(0,0,w,h,BG,20)
+    a=''
     for group_index,(heading,items) in enumerate([('Diseño',design_tools),('Frontend',dev_tools)]):
         if mobile:
             cols=3 if group_index==0 else 4
@@ -92,7 +107,7 @@ for mobile in [False,True]:
         for i,(slug,label,color) in enumerate(items):
             x=offset+(i%cols)*cell+cell/2
             y=base+(i//cols)*136
-            a+=rect(x-32,y,64,64,'#242329',15,'#45414E')
+            a+=rect(x-32,y,64,64,'none',15)
             if slug in ['ps','ai','ae','canva']:
                 a+=text(x,y+43,{'ps':'Ps','ai':'Ai','ae':'Ae','canva':'C'}[slug],31,color,600,extra='text-anchor="middle"')
             else:
@@ -106,5 +121,22 @@ save('button-contact.svg',250,56,rect(1,1,248,54,'#242127',27,'#514858')+text(12
 
 # Portfolio buttons and closing signature.
 save('button-projects.svg',240,56,rect(1,1,238,54,'#EEEBF4',27,'#EEEBF4')+text(120,35,'Ver proyectos',21,'#232029',500,extra='text-anchor="middle"'),'Ver proyectos destacados')
-save('footer.svg',1200,112,rect(0,0,1200,112,BG,16)+text(36,51,'Diseño que se entiende y se siente.',29,WHITE,500)+text(36,86,'Maria Angelica · Diseño UX/UI & visual · Frontend',21,MUTED),'Maria Angelica. Diseño UX/UI y visual, con conocimientos de frontend.')
-save('footer-mobile.svg',720,140,rect(0,0,720,140,BG,16)+text(30,57,'Diseño que se entiende y se siente.',30,WHITE,500)+text(30,102,'Maria Angelica · UX/UI & visual · Frontend',23,MUTED),'Maria Angelica. Diseño UX/UI y visual, con conocimientos de frontend.')
+save('footer.svg',1200,112,text(36,51,'Diseño que se entiende y se siente.',29,WHITE,500)+text(36,86,'Maria Angelica · Diseño UX/UI & visual · Frontend',21,MUTED),'Maria Angelica. Diseño UX/UI y visual, con conocimientos de frontend.')
+save('footer-mobile.svg',720,140,text(30,57,'Diseño que se entiende y se siente.',30,WHITE,500)+text(30,102,'Maria Angelica · UX/UI & visual · Frontend',23,MUTED),'Maria Angelica. Diseño UX/UI y visual, con conocimientos de frontend.')
+
+# Compact, rectangular links inspired by the supplied badge reference.
+for slug,label,color,w,icon in [('projects','PROYECTOS','#4B4E50',178,'github'),('linkedin','LINKEDIN','#087AB9',164,'linkedin'),('email','EMAIL','#C74A42',140,'mail'),('pause','PAUSAR','#57515F',134,'pause'),('play','ANIMAR','#57515F',134,'play')]:
+    art=rect(0,0,w,36,color,0)
+    if icon=='github':
+        paths=''.join('<path d="'+e.attrib['d']+'" fill="white"/>' for e in ET.parse(ROOT/'assets/icons/github.svg').iter() if 'd' in e.attrib)
+        art+='<g transform="translate(12 9) scale(.75)">'+paths+'</g>'
+    elif icon=='linkedin':
+        art+=text(15,25,'in',21,'#FFFFFF',700)
+    elif icon=='mail':
+        art+='<path d="M13 12h18v13H13zm0 0 9 7 9-7" fill="none" stroke="white" stroke-width="1.8" stroke-linejoin="round"/>'
+    elif icon=='pause':
+        art+='<path d="M17 10v16M26 10v16" stroke="white" stroke-width="4"/>'
+    else:
+        art+='<path d="M17 9v18l14-9Z" fill="white"/>'
+    art+=text(42,23,label,13,'#FFFFFF',700,extra='letter-spacing="1.7"')
+    save('badge-'+slug+'.svg',w,36,art,label)

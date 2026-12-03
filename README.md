@@ -1,35 +1,36 @@
 <picture>
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/v2/hero-static-mobile.svg" />
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/v2/hero-static.svg" />
-  <source media="(max-width: 600px)" srcset="./assets/v2/hero-mobile.svg" />
-  <img src="./assets/v2/hero.svg" width="1200" alt="Hola, soy Maria Angelica. Yo diseño interfaces intuitivas. Soy diseñadora UX/UI y visual, con conocimientos de desarrollo frontend. Combino funcionalidad, sensibilidad visual y atención al detalle en cada proyecto." />
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/v3/hero-static-mobile.svg" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/v3/hero-static.svg" />
+  <source media="(max-width: 600px)" srcset="./assets/v3/hero-mobile.svg" />
+  <img src="./assets/v3/hero.svg" width="1200" alt="Hola, soy Maria Angelica. Yo diseño interfaces intuitivas. Soy diseñadora UX/UI y visual, con conocimientos de desarrollo frontend. Combino funcionalidad, sensibilidad visual y atención al detalle en cada proyecto." />
 </picture>
 
 <p align="center">
-  <a href="#proyectos-destacados"><img src="./assets/v2/button-projects.svg" width="240" height="56" alt="Ver proyectos destacados" /></a>
-  <a href="mailto:mangelicahdiaz@gmail.com"><img src="./assets/v2/button-contact.svg" width="250" height="56" alt="Hablemos de tu proyecto por correo" /></a>
+  <a href="#proyectos-destacados"><img src="./assets/v3/badge-projects.svg" width="178" height="36" alt="Proyectos destacados" /></a>
+  <a href="https://www.linkedin.com/in/soymaridev/"><img src="./assets/v3/badge-linkedin.svg" width="164" height="36" alt="Mi LinkedIn" /></a>
+  <a href="mailto:mangelicahdiaz@gmail.com"><img src="./assets/v3/badge-email.svg" width="140" height="36" alt="Contactarme por correo" /></a>
+  <a href="./README-sin-animacion.md"><img src="./assets/v3/badge-pause.svg" width="134" height="36" alt="Pausar animación y leer la presentación estática" /></a>
 </p>
 
-<p align="center">
-  <a href="https://www.linkedin.com/in/soymaridev/">LinkedIn</a> &nbsp; · &nbsp;
-  <a href="mailto:mangelicahdiaz@gmail.com">Correo</a> &nbsp; · &nbsp;
-  <a href="#actividad-en-github">Actividad en GitHub</a>
-</p>
+## Sobre mí
+
+Soy **Maria Angelica**, diseñadora **UX/UI y visual**, con conocimientos de **desarrollo frontend**. Me interesa crear experiencias que se entiendan con facilidad y que tengan una identidad propia.
+
+En los productos digitales cuido el orden del contenido, la claridad de la navegación y la coherencia entre pantallas. En el diseño visual exploro cómo la tipografía, las formas y el color pueden expresar una idea. El frontend me permite pensar también en cómo se construye una interfaz, cómo se adapta y cómo responde a las personas.
+
+- **🎨 Diseño:** interfaces, sistemas de diseño, prototipos e identidades visuales.
+- **🧩 Mi proceso:** entender el problema, explorar alternativas y refinar los detalles.
+- **💻 Del diseño al código:** desarrollo interfaces con React, Next.js, TypeScript y Tailwind CSS.
+- **🔎 Me interesa:** conectar la claridad y la función con la sensibilidad visual.
+- **📫 Hablemos:** [mangelicahdiaz@gmail.com](mailto:mangelicahdiaz@gmail.com) · [LinkedIn](https://www.linkedin.com/in/soymaridev/).
 
 ## Habilidades y herramientas
 
 **Diseño UX/UI y visual** · Sistemas de diseño · Wireframes · Prototipado interactivo · Identidad visual
 
 <picture>
-  <source media="(max-width: 600px)" srcset="./assets/v2/skills-mobile.svg" />
-  <img src="./assets/v2/skills.svg" width="1200" alt="Diseño: Figma, Photoshop, Illustrator, After Effects y Canva. Frontend: React, Next.js, TypeScript, Tailwind CSS, JavaScript, Three.js y GitHub." />
-</picture>
-
-## Mi enfoque
-
-<picture>
-  <source media="(max-width: 600px)" srcset="./assets/v2/focus-mobile.svg" />
-  <img src="./assets/v2/focus.svg" width="1200" alt="Diseño UX/UI: entender a las personas, ordenar la información y crear interfaces claras. Frontend: llevar el prototipo al navegador, adaptar las interfaces y cuidar las interacciones. Visión de producto: conectar diseño y función, pensar en el recorrido completo y refinar los detalles." />
+  <source media="(max-width: 600px)" srcset="./assets/v3/skills-mobile.svg" />
+  <img src="./assets/v3/skills.svg" width="1200" alt="Diseño: Figma, Photoshop, Illustrator, After Effects y Canva. Frontend: React, Next.js, TypeScript, Tailwind CSS, JavaScript, Three.js y GitHub." />
 </picture>
 
 ## Proyectos destacados
@@ -38,8 +39,8 @@ Interfaces que puedes explorar, usar y ver por dentro.
 
 <a href="https://grand-stride.vercel.app">
   <picture>
-    <source media="(max-width: 600px)" srcset="./assets/v2/project-grand-stride-mobile.png" />
-    <img src="./assets/v2/project-grand-stride.png" width="1200" alt="Grand Stride. Dashboard de comercio con ventas, clientes y operaciones. Captura real del panel. React, Next.js y TypeScript." />
+    <source media="(max-width: 600px)" srcset="./assets/v3/project-grand-stride-mobile.png" />
+    <img src="./assets/v3/project-grand-stride.png" width="1200" alt="Grand Stride. Dashboard de comercio con ventas, clientes y operaciones. Captura real del panel. React, Next.js y TypeScript." />
   </picture>
 </a>
 
@@ -47,8 +48,8 @@ Interfaces que puedes explorar, usar y ver por dentro.
 
 <a href="https://airpods-gules.vercel.app">
   <picture>
-    <source media="(max-width: 600px)" srcset="./assets/v2/project-airpods-mobile.png" />
-    <img src="./assets/v2/project-airpods.png" width="1200" alt="Airpods. Web de producto con una secuencia visual que acompaña el scroll. Imagen del propio proyecto. Next.js, TypeScript y Tailwind CSS." />
+    <source media="(max-width: 600px)" srcset="./assets/v3/project-airpods-mobile.png" />
+    <img src="./assets/v3/project-airpods.png" width="1200" alt="Airpods. Web de producto con una secuencia visual que acompaña el scroll. Imagen del propio proyecto. Next.js, TypeScript y Tailwind CSS." />
   </picture>
 </a>
 
@@ -56,8 +57,8 @@ Interfaces que puedes explorar, usar y ver por dentro.
 
 <a href="https://3dchess-liart.vercel.app">
   <picture>
-    <source media="(max-width: 600px)" srcset="./assets/v2/project-chess-mobile.png" />
-    <img src="./assets/v2/project-chess.png" width="1200" alt="3D Chess. Interfaz de entrada a una experiencia de ajedrez. Captura real del sitio. JavaScript." />
+    <source media="(max-width: 600px)" srcset="./assets/v3/project-chess-mobile.png" />
+    <img src="./assets/v3/project-chess.png" width="1200" alt="3D Chess. Interfaz de entrada a una experiencia de ajedrez. Captura real del sitio. JavaScript." />
   </picture>
 </a>
 
@@ -70,17 +71,3 @@ Interfaces que puedes explorar, usar y ver por dentro.
 - **[Videojuego de carreras](https://github.com/soymaridev/Videojuego_Carreras)** · [Abrir sitio](https://videojuego-carreras.vercel.app).
 
 </details>
-
-## Actividad en GitHub
-
-<picture>
-  <source media="(max-width: 600px)" srcset="./assets/v2/activity-mobile.svg" />
-  <img src="./assets/v2/activity.svg" width="1200" alt="Actividad pública de soymaridev: calendario real de contribuciones, repositorios públicos y seguidores. Datos actualizados cada día desde GitHub." />
-</picture>
-
-[Ver contribuciones en mi perfil](https://github.com/soymaridev?tab=overview) &nbsp; · &nbsp; [Explorar repositorios](https://github.com/soymaridev?tab=repositories)
-
-<picture>
-  <source media="(max-width: 600px)" srcset="./assets/v2/footer-mobile.svg" />
-  <img src="./assets/v2/footer.svg" width="1200" alt="Maria Angelica. Diseño que se entiende y se siente. UX/UI, diseño visual y frontend." />
-</picture>
