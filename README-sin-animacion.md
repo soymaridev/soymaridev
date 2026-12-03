@@ -32,3 +32,10 @@ En los productos digitales cuido el orden del contenido, la claridad de la naveg
   <source media="(max-width: 600px)" srcset="./assets/v7/skills-mobile.svg" />
   <img src="./assets/v7/skills.svg" width="1200" alt="Diseño: Figma, Photoshop, Illustrator, After Effects y Canva. Frontend: React, Next.js, TypeScript, Tailwind CSS, JavaScript, Three.js y GitHub." />
 </picture>
+
+## Habilidades de diseño
+
+<picture>
+  <source media="(max-width: 600px)" srcset="./assets/v7/design-skills-mobile.svg" />
+  <img src="./assets/v7/design-skills.svg" width="1200" alt="Diseño UI/UX: Sistemas de diseño, Diseño responsive, Wireframing, Prototipado interactivo, Diseño de interfaces y Diseño de componentes. Diseño gráfico: Identidad visual, Diseño de logotipos, Diseño de iconografía, Diseño de piezas digitales, Diseño para redes sociales, Diseño editorial, Composición visual, Tipografía y Diseño de presentaciones." />
+</picture>
