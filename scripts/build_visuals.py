@@ -1,10 +1,10 @@
-"""Generate editable SVG artwork. Pillow measures the hero's writing reveal."""
+"""Generate editable profile artwork using only the Python standard library."""
 from pathlib import Path
 from html import escape
 import xml.etree.ElementTree as ET
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'assets'/'v3'
+OUT=ROOT/'assets'/'v4'
 OUT.mkdir(parents=True,exist_ok=True)
 BG='#141416'; WHITE='#F1EFF6'; MUTED='#B2AFBC'; PURPLE='#C1ADDC'
 
@@ -34,58 +34,65 @@ for mobile in [False,True]:
         for j,line in enumerate(lines):a+=text(x+(114 if mobile else 26),y+(111 if mobile else 173)+j*(33 if mobile else 27),line,26 if mobile else 22,MUTED)
     save('focus-mobile.svg' if mobile else 'focus.svg',w,h,a,'Mi enfoque: diseño UX/UI centrado en las personas; desarrollo frontend del prototipo al navegador; visión de producto que conecta diseño y función.')
 
-# A real write/hold/delete loop, with a static equivalent and reduced motion.
-from PIL import ImageFont
+# Each state is real text. No masks, partial glyphs or independently moving cursor.
 phrases=['interfaces intuitivas.','experiencias digitales.','identidades visuales.','productos con sentido.']
-segments=[]
+states=[]
+def add_state(value,seconds):
+    if states and states[-1][0]==value:
+        states[-1]=(value,states[-1][1]+seconds)
+    else:states.append((value,seconds))
+add_state(phrases[0],2.4)
+for index,current in enumerate(phrases):
+    for length in range(len(current)-1,0,-1):add_state(current[:length],.055)
+    add_state('',.45)
+    following=phrases[(index+1)%len(phrases)]
+    for length in range(1,len(following)+1):add_state(following[:length],.085)
+    if index<len(phrases)-1:add_state(following,2.4)
+duration=sum(seconds for value,seconds in states)
+intervals={}
 elapsed=0
-for phrase in phrases:
-    writing=len(phrase)*.075
-    deleting=len(phrase)*.03
-    segment=(elapsed,elapsed+writing,elapsed+writing+2.4,elapsed+writing+2.4+deleting,elapsed+writing+2.4+deleting+.45)
-    segments.append(segment)
-    elapsed=segment[-1]
-duration=elapsed
+for value,seconds in states:
+    intervals.setdefault(value,[]).append((elapsed,elapsed+seconds))
+    elapsed+=seconds
+
 for mobile in [False,True]:
     w,h=(720,490) if mobile else (1200,340)
-    base=''
-    base+='''<defs><pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#797180" stroke-width=".8" opacity=".16" stroke-dasharray="3 7"/></pattern><radialGradient id="fade"><stop stop-color="white" stop-opacity=".9"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient><mask id="grid-mask"><rect width="100%" height="100%" fill="url(#fade)"/></mask></defs>'''
+    base='''<defs><pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#797180" stroke-width=".8" opacity=".16" stroke-dasharray="3 7"/></pattern><radialGradient id="fade"><stop stop-color="white" stop-opacity=".9"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient><mask id="grid-mask"><rect width="100%" height="100%" fill="url(#fade)"/></mask></defs>'''
     base+=f'<rect width="{w}" height="{h}" fill="url(#grid)" mask="url(#grid-mask)"/>'
     base+=text(w/2,66,'HOLA, SOY MARIA ANGELICA',22 if mobile else 19,'#C3B0D9',500,extra='text-anchor="middle" letter-spacing="3"')
-    size=47 if mobile else 56
-    font=ImageFont.truetype('/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf',size)
-    widths=[font.getlength(p) for p in phrases]
     if mobile:
+        y=222;size=47
         base+=text(w/2,153,'Yo diseño',57,WHITE,600,extra='text-anchor="middle" letter-spacing="-2"')
-        y=222;x=(w-max(widths))/2
         lines=['Soy diseñadora UX/UI y visual,','con conocimientos de desarrollo frontend.','Combino funcionalidad, sensibilidad visual','y atención al detalle en cada proyecto.']
         for i,line in enumerate(lines):base+=text(w/2,300+i*39,line,27,MUTED,extra='text-anchor="middle"')
+        def headline(value,cursor=True):
+            caret='<tspan class="cursor" dx="3" fill="#D8D2E4" font-weight="300">|</tspan>' if cursor else ''
+            # Center each complete prefix with its cursor, as in the portfolio.
+            return f'<text x="{w/2}" y="{y}" font-size="{size}" fill="{WHITE}" text-anchor="middle">{escape(value)}{caret}</text>'
     else:
-        y=153
-        bold=ImageFont.truetype('/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf',size)
-        prefix=bold.getlength('Yo diseño ')
-        start=(w-prefix-max(widths))/2
-        base+=text(start,y,'Yo diseño',size,WHITE,600,extra='letter-spacing="-1"')
-        x=start+prefix-4
+        y=153;size=56
         for i,line in enumerate(['Soy diseñadora UX/UI y visual, con conocimientos de desarrollo frontend.','Combino funcionalidad, sensibilidad visual y atención al detalle en cada proyecto.']):base+=text(w/2,229+i*39,line,25,MUTED,extra='text-anchor="middle"')
-    animated=base
-    rules=[]
-    pct=lambda n:round(100*n/duration,5)
-    for i,(phrase,segment,width) in enumerate(zip(phrases,segments,widths)):
-        start,typed,held,deleted,end=map(pct,segment)
-        reveal=f'reveal-{i}'
-        animated+=f'<defs><clipPath id="{reveal}"><rect class="mask-{i}" x="{x}" y="{y-size-4}" width="{width+4}" height="{size+20}"/></clipPath></defs>'
-        animated+=f'<g class="phrase p{i}"><g clip-path="url(#{reveal})">{text(x,y,phrase,size,WHITE)}</g><g class="move-{i}"><rect class="cursor" x="{x}" y="{y-size+6}" width="2" height="{size}" fill="#D8D2E4"/></g></g>'
-        show=(f'0%,{end-.001}%{{opacity:1}}{end}%,100%{{opacity:0}}' if i==0 else f'0%,{start-.001}%{{opacity:0}}{start}%,{end-.001}%{{opacity:1}}{end}%,100%{{opacity:0}}')
-        clip=f'0%,{start}%{{clip-path:inset(0 100% 0 0);animation-timing-function:steps({len(phrase)},end)}}{typed}%,{held}%{{clip-path:inset(0 0 0 0);animation-timing-function:steps({len(phrase)},end)}}{deleted}%,100%{{clip-path:inset(0 100% 0 0)}}'
-        move=f'0%,{start}%{{transform:translateX(0);animation-timing-function:steps({len(phrase)},end)}}{typed}%,{held}%{{transform:translateX({width}px);animation-timing-function:steps({len(phrase)},end)}}{deleted}%,100%{{transform:translateX(0)}}'
-        rules.append(f'.p{i}{{animation:show-{i} {duration}s step-end infinite}}.mask-{i}{{animation:clip-{i} {duration}s linear infinite}}.move-{i}{{animation:move-{i} {duration}s linear infinite}}@keyframes show-{i}{{{show}}}@keyframes clip-{i}{{{clip}}}@keyframes move-{i}{{{move}}}')
-    style='<style>.phrase{opacity:0}.cursor{animation:blink 1.1s step-end infinite}@keyframes blink{50%{opacity:0}}'+''.join(rules)+'@media(prefers-reduced-motion:reduce){.phrase,.cursor,[class^="move-"],[class^="mask-"]{animation:none}.phrase{opacity:0}.p0{opacity:1}.cursor{opacity:0}[class^="mask-"]{clip-path:none}}</style>'
+        def headline(value,cursor=True):
+            caret='<tspan class="cursor" dx="3" fill="#D8D2E4" font-weight="300">|</tspan>' if cursor else ''
+            # One text run owns prefix, changing phrase and caret; no position drift.
+            return f'<text x="150" y="{y}" font-size="{size}" fill="{WHITE}"><tspan font-weight="600">Yo diseño </tspan><tspan>{escape(value)}</tspan>{caret}</text>'
+    rules=[];animated=base
+    for index,(value,windows) in enumerate(intervals.items()):
+        points={0:0,100:0}
+        for start,end in windows:
+            points[100*start/duration]=1
+            if end<duration-.000001:points[100*end/duration]=0
+            elif start==0:points[100]=1
+        # At the exact end of the final interval return to the initial full phrase.
+        if value==phrases[0]:points[100]=1
+        keyframes=''.join(f'{position:.8f}%{{opacity:{opacity}}}' for position,opacity in sorted(points.items()))
+        rules.append(f'.f{index}{{animation:frame{index} {duration:.6f}s step-end infinite}}@keyframes frame{index}{{{keyframes}}}')
+        animated+=f'<g class="frame f{index}" data-text="{escape(value,quote=True)}">{headline(value)}</g>'
+    style='<style>.frame{opacity:0}.cursor{animation:blink 1.1s step-end infinite}@keyframes blink{50%{opacity:0}}'+''.join(rules)+'@media(prefers-reduced-motion:reduce){.frame,.cursor{animation:none}.frame{opacity:0}.f0{opacity:1}.cursor{opacity:0}}</style>'
     suffix='-mobile' if mobile else ''
     title='Hola, soy Maria Angelica. Yo diseño interfaces intuitivas, experiencias digitales, identidades visuales y productos con sentido. Diseñadora UX/UI y visual, con conocimientos de desarrollo frontend.'
     save('hero'+suffix+'.svg',w,h,style+animated,title)
-    static=base+text(x,y,phrases[0],size,WHITE)
-    save('hero-static'+suffix+'.svg',w,h,static,title)
+    save('hero-static'+suffix+'.svg',w,h,base+headline(phrases[0],False),title)
 
 # Design tools are taken from the user's portfolio, rather than guessed.
 design_tools=[('figma','Figma','#F5A5FF'),('ps','Photoshop','#65B8FF'),('ai','Illustrator','#FFB36E'),('ae','After Effects','#C5A6FF'),('canva','Canva','#53D6D0')]
@@ -140,3 +147,8 @@ for slug,label,color,w,icon in [('projects','PROYECTOS','#4B4E50',178,'github'),
         art+='<path d="M17 9v18l14-9Z" fill="white"/>'
     art+=text(42,23,label,13,'#FFFFFF',700,extra='letter-spacing="1.7"')
     save('badge-'+slug+'.svg',w,36,art,label)
+
+# The portfolio and Behance destinations are pending; README intentionally omits links.
+for slug,label,color,w,mark in [('portfolio','PORTAFOLIO','#4B4E50',180,'◉'),('behance','BEHANCE','#285AD2',166,'Bē')]:
+    art=rect(0,0,w,36,color,0)+text(12,24,mark,19,'#FFFFFF',700)+text(43,23,label,13,'#FFFFFF',700,extra='letter-spacing="1.6"')
+    save('badge-'+slug+'.svg',w,36,art,label+' · enlace pendiente')

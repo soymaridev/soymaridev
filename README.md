@@ -1,15 +1,17 @@
+<a href="./README-sin-animacion.md" title="Ver presentación sin animación">
 <picture>
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/v3/hero-static-mobile.svg" />
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/v3/hero-static.svg" />
-  <source media="(max-width: 600px)" srcset="./assets/v3/hero-mobile.svg" />
-  <img src="./assets/v3/hero.svg" width="1200" alt="Hola, soy Maria Angelica. Yo diseño interfaces intuitivas. Soy diseñadora UX/UI y visual, con conocimientos de desarrollo frontend. Combino funcionalidad, sensibilidad visual y atención al detalle en cada proyecto." />
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/v4/hero-static-mobile.svg" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/v4/hero-static.svg" />
+  <source media="(max-width: 600px)" srcset="./assets/v4/hero-mobile.svg" />
+  <img src="./assets/v4/hero.svg" width="1200" alt="Hola, soy Maria Angelica. Yo diseño interfaces intuitivas. Soy diseñadora UX/UI y visual, con conocimientos de desarrollo frontend. Combino funcionalidad, sensibilidad visual y atención al detalle en cada proyecto." />
 </picture>
+</a>
 
 <p align="center">
-  <a href="#proyectos-destacados"><img src="./assets/v3/badge-projects.svg" width="178" height="36" alt="Proyectos destacados" /></a>
-  <a href="https://www.linkedin.com/in/soymaridev/"><img src="./assets/v3/badge-linkedin.svg" width="164" height="36" alt="Mi LinkedIn" /></a>
+  <img src="./assets/v4/badge-portfolio.svg" width="180" height="36" alt="Portafolio · enlace pendiente" title="Portafolio: enlace pendiente" />
   <a href="mailto:mangelicahdiaz@gmail.com"><img src="./assets/v3/badge-email.svg" width="140" height="36" alt="Contactarme por correo" /></a>
-  <a href="./README-sin-animacion.md"><img src="./assets/v3/badge-pause.svg" width="134" height="36" alt="Pausar animación y leer la presentación estática" /></a>
+  <a href="https://www.linkedin.com/in/soymaridev/"><img src="./assets/v3/badge-linkedin.svg" width="164" height="36" alt="Mi LinkedIn" /></a>
+  <img src="./assets/v4/badge-behance.svg" width="166" height="36" alt="Behance · enlace pendiente" title="Behance: enlace pendiente" />
 </p>
 
 ## Sobre mí
@@ -35,39 +37,38 @@ En los productos digitales cuido el orden del contenido, la claridad de la naveg
 
 ## Proyectos destacados
 
-Interfaces que puedes explorar, usar y ver por dentro.
+<table width="100%">
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://grand-stride.vercel.app"><img src="./assets/v4/thumb-grand-stride.png" width="100%" alt="Captura de Grand Stride, dashboard de comercio" /></a>
+      <h3>Grand Stride</h3>
+      <p>Panel de ventas, clientes y operaciones.</p>
+      <p><a href="https://grand-stride.vercel.app">Ver sitio</a> · <a href="https://github.com/soymaridev/grand_stride">Código</a></p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://airpods-gules.vercel.app"><img src="./assets/v4/thumb-airpods.png" width="100%" alt="Imagen del proyecto Airpods" /></a>
+      <h3>Airpods</h3>
+      <p>Web de producto con una secuencia visual.</p>
+      <p><a href="https://airpods-gules.vercel.app">Ver sitio</a> · <a href="https://github.com/soymaridev/Airpods">Código</a></p>
+    </td>
+  </tr>
+</table>
 
-<a href="https://grand-stride.vercel.app">
-  <picture>
-    <source media="(max-width: 600px)" srcset="./assets/v3/project-grand-stride-mobile.png" />
-    <img src="./assets/v3/project-grand-stride.png" width="1200" alt="Grand Stride. Dashboard de comercio con ventas, clientes y operaciones. Captura real del panel. React, Next.js y TypeScript." />
-  </picture>
-</a>
+<table width="100%">
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://3dchess-liart.vercel.app"><img src="./assets/v4/thumb-chess.png" width="100%" alt="Captura del proyecto 3D Chess" /></a>
+      <h3>3D Chess</h3>
+      <p>Una interfaz para explorar el ajedrez.</p>
+      <p><a href="https://3dchess-liart.vercel.app">Ver sitio</a> · <a href="https://github.com/soymaridev/3D_Chess">Código</a></p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://videojuego-carreras.vercel.app"><img src="./assets/v4/thumb-racing.png" width="100%" alt="Captura del videojuego de carreras" /></a>
+      <h3>Carreras</h3>
+      <p>Una experiencia de juego en el navegador.</p>
+      <p><a href="https://videojuego-carreras.vercel.app">Ver sitio</a> · <a href="https://github.com/soymaridev/Videojuego_Carreras">Código</a></p>
+    </td>
+  </tr>
+</table>
 
-[Explorar Grand Stride](https://grand-stride.vercel.app) &nbsp; · &nbsp; [Ver código](https://github.com/soymaridev/grand_stride)
-
-<a href="https://airpods-gules.vercel.app">
-  <picture>
-    <source media="(max-width: 600px)" srcset="./assets/v3/project-airpods-mobile.png" />
-    <img src="./assets/v3/project-airpods.png" width="1200" alt="Airpods. Web de producto con una secuencia visual que acompaña el scroll. Imagen del propio proyecto. Next.js, TypeScript y Tailwind CSS." />
-  </picture>
-</a>
-
-[Explorar Airpods](https://airpods-gules.vercel.app) &nbsp; · &nbsp; [Ver código](https://github.com/soymaridev/Airpods)
-
-<a href="https://3dchess-liart.vercel.app">
-  <picture>
-    <source media="(max-width: 600px)" srcset="./assets/v3/project-chess-mobile.png" />
-    <img src="./assets/v3/project-chess.png" width="1200" alt="3D Chess. Interfaz de entrada a una experiencia de ajedrez. Captura real del sitio. JavaScript." />
-  </picture>
-</a>
-
-[Explorar 3D Chess](https://3dchess-liart.vercel.app) &nbsp; · &nbsp; [Ver código](https://github.com/soymaridev/3D_Chess)
-
-<details>
-  <summary>Más exploraciones</summary>
-
-- **[World Dashboard](https://github.com/soymaridev/world_dashboard)** · Next.js, Three.js y GSAP.
-- **[Videojuego de carreras](https://github.com/soymaridev/Videojuego_Carreras)** · [Abrir sitio](https://videojuego-carreras.vercel.app).
-
-</details>
+[Más exploraciones: World Dashboard](https://github.com/soymaridev/world_dashboard)
